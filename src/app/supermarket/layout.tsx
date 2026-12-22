@@ -8,7 +8,7 @@ export default async function SupermarketLayout({ children }: { children: React.
   return (
     <DashboardShell portal="tenant" name={store.name} subtitle={name ?? email} locked={store.status === "suspended"}>
       {store.status === "suspended" && (
-        <div className="mb-6"><Notice tone="red" icon={PauseCircle} title="Your store is suspended">Your offers are hidden from shoppers, and you can&apos;t change offers or export posters. Your data is safe. Contact KadaPulse support to reactivate.</Notice></div>
+        <div className="mb-6"><Notice tone="red" icon={PauseCircle} title="Your store is suspended">Your offers are hidden from shoppers, and you can&apos;t change offers or export posters. Your data is safe. Contact Offerly support to reactivate.</Notice></div>
       )}
       {children}
     </DashboardShell>

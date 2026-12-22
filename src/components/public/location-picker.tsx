@@ -41,7 +41,7 @@ function useDetect(onFound: (value: string) => void) {
         try {
           const result = await findArea(coords.latitude, coords.longitude);
           if (!result.ok) toast.error(result.error);
-          else if (!result.data) toast.info("KadaPulse isn't in your area yet. Choose another area to browse.");
+          else if (!result.data) toast.info("Offerly isn't in your area yet. Choose another area to browse.");
           else { toast.success(`Showing deals near ${result.data.name}`); onFound(result.data.value); }
         } catch { toast.error("We couldn't look up your area just now."); }
         setDetecting(false);

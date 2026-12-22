@@ -1,10 +1,10 @@
-# KadaPulse
+# Offerly
 
 **Local deals. Live savings.**
 
 ## 1. Project introduction
 
-KadaPulse is a regional offers platform for supermarkets and hypermarkets. Stores publish daily deals, weekly offers and special day offers. Shoppers see what is live near them without an account. Stores can also turn their real offers into print-ready posters.
+Offerly is a regional offers platform for supermarkets and hypermarkets. Stores publish daily deals, weekly offers and special day offers. Shoppers see what is live near them without an account. Stores can also turn their real offers into print-ready posters.
 
 It has three parts:
 
@@ -156,7 +156,7 @@ npx supabase db push
 | `20261222071822_public_catalogue.sql` | Public views, nearest area |
 | `20261222071825_storage.sql` | Buckets and file policies |
 
-The hosted `kadapulse` project (Mumbai) already has all four, so `db push` reports nothing to do there until a new migration is added.
+The hosted `offerly` project (Mumbai) already has all four, so `db push` reports nothing to do there until a new migration is added.
 
 Supabase's security advisor reports the two public views and the functions `assign_store_user` and `create_poster`. All four are intentional: section 7 explains why, and each function checks the caller first.
 
@@ -174,9 +174,9 @@ This loads 12 areas in Kerala, 7 fictional stores (one suspended), 41 offers in 
 
 | Email | Role | Password |
 | --- | --- | --- |
-| `admin@kadapulse.demo` | Admin | `SEED_ADMIN_PASSWORD` |
-| `tenant1@kadapulse.demo` | GreenMart Supermarket | `SEED_TENANT1_PASSWORD` |
-| `tenant2@kadapulse.demo` | FreshBasket Hypermarket | `SEED_TENANT2_PASSWORD` |
+| `admin@offerly.demo` | Admin | `SEED_ADMIN_PASSWORD` |
+| `tenant1@offerly.demo` | GreenMart Supermarket | `SEED_TENANT1_PASSWORD` |
+| `tenant2@offerly.demo` | FreshBasket Hypermarket | `SEED_TENANT2_PASSWORD` |
 
 Passwords come from your environment and are not in this repository. If one is blank, the seed generates it and prints it once. The browser tests need all three set in `.env.local`.
 

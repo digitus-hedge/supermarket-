@@ -99,9 +99,9 @@ async function seedStores(areaIds: Map<string, string>) {
 
 async function seedAccounts() {
   const accounts = [
-    { email: "admin@kadapulse.demo", name: "Asha Menon", env: "SEED_ADMIN_PASSWORD", role: "admin" as const, store: null },
-    { email: "tenant1@kadapulse.demo", name: "Ravi Nair", env: "SEED_TENANT1_PASSWORD", role: "tenant" as const, store: "greenmart" },
-    { email: "tenant2@kadapulse.demo", name: "Meera Thomas", env: "SEED_TENANT2_PASSWORD", role: "tenant" as const, store: "freshbasket" },
+    { email: "admin@offerly.demo", name: "Asha Menon", env: "SEED_ADMIN_PASSWORD", role: "admin" as const, store: null },
+    { email: "tenant1@offerly.demo", name: "Ravi Nair", env: "SEED_TENANT1_PASSWORD", role: "tenant" as const, store: "greenmart" },
+    { email: "tenant2@offerly.demo", name: "Meera Thomas", env: "SEED_TENANT2_PASSWORD", role: "tenant" as const, store: "freshbasket" },
   ];
   const { data } = check("List users", await db.auth.admin.listUsers({ perPage: 1000 }));
   const generated: string[] = [];

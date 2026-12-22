@@ -22,7 +22,7 @@ export default async function ProfilePage() {
             <div><dt className="text-muted">Type</dt><dd className="font-semibold">{STORE_TYPE_LABEL[store.store_type]}</dd></div>
             <div><dt className="text-muted">Area</dt><dd className="font-semibold">{area?.name}, {area?.region?.district?.name}</dd></div>
             <div><dt className="mb-0.5 text-muted">Subscription</dt><dd><SubscriptionBadge status={store.subscription_status} /></dd></div>
-            <p className="col-span-full text-muted">Ask KadaPulse support to change these details.</p>
+            <p className="col-span-full text-muted">Ask Offerly support to change these details.</p>
           </dl>
           <ProfileForm key={store.updated_at} store={store} />
         </Card>

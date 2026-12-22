@@ -4,7 +4,7 @@ import { signIn, unique } from "./helpers";
 test.describe("access control", () => {
   test("rejects a wrong password", async ({ page }) => {
     await page.goto("/login");
-    await page.getByLabel("Email").fill("admin@kadapulse.demo");
+    await page.getByLabel("Email").fill("admin@offerly.demo");
     await page.getByLabel("Password").fill("definitely-wrong");
     await page.getByRole("button", { name: "Sign in" }).click();
     await expect(page.getByText("That email and password don't match")).toBeVisible();

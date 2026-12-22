@@ -34,11 +34,11 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         <div className="mx-auto w-full max-w-sm">
           <Link href="/" className="mb-10 inline-block lg:hidden"><Logo /></Link>
           <h1 className="text-3xl font-extrabold">Sign in</h1>
-          <p className="mt-2 text-muted">For supermarket managers and KadaPulse administrators.</p>
+          <p className="mt-2 text-muted">For supermarket managers and Offerly administrators.</p>
           <div className="mt-8 grid gap-5">
             {viewer ? (
               <>
-                <Notice icon={UserX} title="Your account isn't linked to a store yet">You&apos;re signed in as {viewer.email}. Ask your KadaPulse administrator to assign your store.</Notice>
+                <Notice icon={UserX} title="Your account isn't linked to a store yet">You&apos;re signed in as {viewer.email}. Ask your Offerly administrator to assign your store.</Notice>
                 <form action={signOut}><Button type="submit" variant="outline" className="w-full">Sign out</Button></form>
               </>
             ) : (

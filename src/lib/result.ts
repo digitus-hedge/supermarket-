@@ -6,7 +6,7 @@ export type Result<T = undefined> =
 export const ok = <T>(data: T): Result<T> => ({ ok: true, data });
 export const fail = (error: string, field?: string): { ok: false; error: string; field?: string } => ({ ok: false, error, field });
 
-export const SUSPENDED = "Your store is suspended, so changes are turned off. Contact KadaPulse support to reactivate it.";
+export const SUSPENDED = "Your store is suspended, so changes are turned off. Contact Offerly support to reactivate it.";
 
 /** Translates a database error into something a person can act on. */
 export function explain(error: { code?: string; message: string }, context: string) {
