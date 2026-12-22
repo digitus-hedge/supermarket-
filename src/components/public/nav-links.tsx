@@ -9,7 +9,19 @@ export function NavLinks() {
     <nav aria-label="Main" className="flex gap-1">
       {[["/offers", "Offers"], ["/stores", "Stores"]].map(([href, label]) => {
         const active = pathname.startsWith(href!);
-        return <Link key={href} href={href!} aria-current={active ? "page" : undefined} className={cn("inline-flex h-11 items-center rounded-xl px-3.5 text-sm font-semibold", active ? "bg-forest text-white" : "hover:bg-forest/8")}>{label}</Link>;
+        return (
+          <Link
+            key={href}
+            href={href!}
+            aria-current={active ? "page" : undefined}
+            className={cn(
+              "inline-flex h-11 items-center rounded-full px-4 text-sm font-bold whitespace-nowrap transition-colors",
+              active ? "bg-forest text-cream" : "text-ink hover:bg-cream-deep",
+            )}
+          >
+            {label}
+          </Link>
+        );
       })}
     </nav>
   );

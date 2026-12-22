@@ -45,7 +45,7 @@ export default async function OffersPage({ searchParams }: PageProps<"/offers">)
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-10">
-      <h1 className="text-3xl font-extrabold sm:text-4xl">{type ? TYPE_TITLE[type] : category ? PRODUCT_CATEGORY_LABEL[category] : "Offers"}{scope.level !== "all" && <span className="text-muted"> in {scope.name}</span>}</h1>
+      <h1 className="font-display text-4xl leading-[0.98] font-semibold sm:text-5xl">{type ? TYPE_TITLE[type] : category ? PRODUCT_CATEGORY_LABEL[category] : "Offers"}{scope.level !== "all" && <span className="text-muted"> in {scope.name}</span>}</h1>
       <FilterForm label="Filter offers" className="mt-6 grid grid-cols-2 gap-3 rounded-2xl border border-line bg-white p-4 shadow-card md:grid-cols-3 lg:grid-cols-6">
         {area && <input type="hidden" name="area" value={area} />}
         <FilterField id="filter-q" label="Product" className="col-span-2 md:col-span-1"><SearchInput id="filter-q" defaultValue={q} /></FilterField>

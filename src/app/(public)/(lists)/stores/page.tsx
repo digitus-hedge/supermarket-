@@ -12,7 +12,7 @@ import { widen } from "@/lib/location";
 import { getScope, getStores } from "@/lib/queries/public";
 import { one, oneOf } from "@/lib/search-params";
 
-export const metadata: Metadata = { title: "Stores", description: "Supermarkets and hypermarkets publishing live offers on KadaPulse." };
+export const metadata: Metadata = { title: "Stores", description: "Supermarkets and hypermarkets publishing live offers on Offerly." };
 
 export default async function StoresPage({ searchParams }: PageProps<"/stores">) {
   const params = await searchParams;
@@ -22,7 +22,7 @@ export default async function StoresPage({ searchParams }: PageProps<"/stores">)
   const wider = widen(scope);
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-10">
-      <h1 className="text-3xl font-extrabold sm:text-4xl">Stores{scope.level !== "all" && <span className="text-muted"> in {scope.name}</span>}</h1>
+      <h1 className="font-display text-4xl leading-[0.98] font-semibold sm:text-5xl">Stores{scope.level !== "all" && <span className="text-muted"> in {scope.name}</span>}</h1>
       <FilterForm label="Filter stores" className="my-6 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_220px]">
         {area && <input type="hidden" name="area" value={area} />}
         <span className="relative"><Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted" aria-hidden /><Input type="search" name="q" defaultValue={q} placeholder="Search by store name" aria-label="Search by store name" className="pl-10" /></span>

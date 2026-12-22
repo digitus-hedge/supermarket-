@@ -21,12 +21,12 @@ export function StoreGrid({ stores }: { stores: PublicStore[] }) {
     <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {stores.map((s) => (
         <li key={s.id} className="grid">
-          <Link href={`/stores/${s.slug}`} className="flex gap-4 rounded-2xl border border-line bg-white p-4 shadow-card transition-[box-shadow,translate] hover:-translate-y-0.5 hover:shadow-lift sm:p-5">
+          <Link href={`/stores/${s.slug}`} className="flex gap-4 rounded-2xl border-2 border-forest/12 bg-white p-4 shadow-card transition-[box-shadow,translate,border-color] hover:-translate-y-1 hover:border-forest hover:shadow-hard sm:p-5">
             <StoreLogo path={s.logo_path} name={s.name} className="size-16 rounded-2xl text-xl" />
             <span className="min-w-0 flex-1">
-              <span className="block font-bold">{s.name}</span>
+              <span className="block font-semibold">{s.name}</span>
               <span className="mt-0.5 flex items-center gap-1.5 text-sm text-muted"><MapPin className="size-3.5 shrink-0" aria-hidden /><span className="truncate">{s.area}, {s.district}</span></span>
-              <span className="mt-2.5 flex flex-wrap gap-2 text-xs font-semibold"><span className="flex items-center gap-1 rounded-full bg-lime-soft px-2.5 py-1 text-forest"><Tag className="size-3" aria-hidden />{s.live_offers} live {s.live_offers === 1 ? "offer" : "offers"}</span><span className="rounded-full bg-cream-deep px-2.5 py-1">{STORE_TYPE_LABEL[s.store_type]}</span></span>
+              <span className="mt-2.5 flex flex-wrap gap-2 text-xs font-semibold"><span className="flex items-center gap-1 rounded-full bg-lime px-2.5 py-1 text-ink"><Tag className="size-3" aria-hidden />{s.live_offers} live {s.live_offers === 1 ? "offer" : "offers"}</span><span className="rounded-full bg-cream-deep px-2.5 py-1">{STORE_TYPE_LABEL[s.store_type]}</span></span>
             </span>
           </Link>
         </li>

@@ -42,7 +42,7 @@ export default async function OfferPage({ params }: PageProps<"/offers/[id]">) {
         <div className="relative aspect-square overflow-hidden rounded-3xl bg-cream-deep shadow-card lg:max-h-[620px]"><ProductImage path={o.image_path} category={o.product_category} alt={o.product_name} priority sizes="(min-width: 1024px) 620px, 100vw" /></div>
         <div className="flex flex-col items-start lg:py-4">
           <div className="flex flex-wrap gap-2"><Badge tone="green">{OFFER_TYPE_LABEL[o.offer_type]}</Badge><Badge>{PRODUCT_CATEGORY_LABEL[o.product_category]}</Badge>{o.badge && <Badge tone="amber">{o.badge}</Badge>}</div>
-          <h1 className="mt-4 text-3xl font-extrabold sm:text-5xl sm:leading-[1.08]">{o.product_name}</h1>
+          <h1 className="mt-4 font-display text-4xl leading-[0.94] font-semibold sm:text-6xl">{o.product_name}</h1>
           <PriceTag size="lg" original={o.original_price} offer={o.offer_price} className="mt-6" />
           {saving > 0 && <p className="mt-3 font-semibold text-forest">You save {formatPrice(saving)}{discountLabel(o.discount_percent) && ` (${discountLabel(o.discount_percent)})`}</p>}
           {o.description && <p className="mt-6 max-w-prose text-lg leading-relaxed text-ink/85">{o.description}</p>}
@@ -54,7 +54,7 @@ export default async function OfferPage({ params }: PageProps<"/offers/[id]">) {
           </div>
         </div>
       </article>
-      {more.offers.length > 0 && <section className="mt-16"><h2 className="mb-5 text-2xl font-extrabold">More from {o.store_name}</h2><OfferGrid offers={more.offers} /></section>}
+      {more.offers.length > 0 && <section className="mt-16"><h2 className="mb-5 font-display text-3xl font-semibold">More from {o.store_name}</h2><OfferGrid offers={more.offers} /></section>}
     </div>
   );
 }

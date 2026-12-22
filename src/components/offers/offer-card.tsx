@@ -34,8 +34,8 @@ export function OfferCard({ offer, preview, priority }: { offer: OfferCardData; 
       </div>
     </>
   );
-  const classes = "group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-[box-shadow,translate]";
+  const classes = "group flex flex-col overflow-hidden rounded-2xl border-2 border-forest/12 bg-white shadow-card transition-[box-shadow,translate,border-color]";
   return preview
     ? <div className={classes}>{body}</div>
-    : <Link href={`/offers/${offer.id}`} className={cn(classes, "hover:-translate-y-0.5 hover:shadow-lift")}>{body}</Link>;
+    : <Link href={`/offers/${offer.id}`} className={cn(classes, "hover:-translate-y-1 hover:border-forest hover:shadow-hard")}>{body}</Link>;
 }
