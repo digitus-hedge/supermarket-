@@ -6,9 +6,9 @@ export const POSTER_HEIGHT = 1754;
 export const EXPORT_SCALE = 2;
 
 export const TEMPLATES: Record<PosterTemplate, { name: string; about: string; max: number; swatch: [string, string, string] }> = {
-  DAILY_FRESH: { name: "Daily Fresh", about: "Calm and premium. Best for 1 to 4 fresh picks.", max: 4, swatch: ["#F8F6EF", "#153C32", "#C5E86C"] },
-  WEEKLY_BLAST: { name: "Weekly Blast", about: "Loud and bold. Fits up to 9 products.", max: 9, swatch: ["#FFE029", "#111111", "#E8261C"] },
-  FESTIVAL_SPECIAL: { name: "Festival Special", about: "Warm and festive. Fits up to 6 products.", max: 6, swatch: ["#7A1022", "#F0B849", "#FFF3DC"] },
+  DAILY_FRESH: { name: "Daily Fresh", about: "Calm and premium. Best for 1 to 4 fresh picks.", max: 4, swatch: ["#F3EEE3", "#171713", "#E9FF70"] },
+  WEEKLY_BLAST: { name: "Weekly Blast", about: "Loud and bold. Fits up to 9 products.", max: 9, swatch: ["#E9FF70", "#171713", "#F45B35"] },
+  FESTIVAL_SPECIAL: { name: "Festival Special", about: "Warm and festive. Fits up to 6 products.", max: 6, swatch: ["#F45B35", "#F3EEE3", "#171713"] },
 };
 export const TEMPLATE_KEYS = Object.keys(TEMPLATES) as PosterTemplate[];
 
