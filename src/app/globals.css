@@ -1,32 +1,59 @@
 @import "tailwindcss";
 
+/*
+  Offerly, themed after Tap (executablelabs/tap):
+  warm paper, near-black ink, an acid accent for prices and actions,
+  flame orange for urgency, mint for "live/success". Serif display type,
+  condensed-feeling uppercase labels, and hard 5px offset shadows.
+  The token names stay the ones the app already uses everywhere.
+*/
 @theme {
   --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, serif;
 
-  --color-forest: #153c32;
-  --color-forest-deep: #0e2a23;
-  --color-forest-soft: #2b5c4e;
-  --color-cream: #f8f6ef;
-  --color-cream-deep: #efebdf;
-  --color-lime: #c5e86c;
-  --color-lime-soft: #e9f6c9;
-  --color-ink: #20262e;
-  --color-muted: #5d665f;
-  --color-line: #e2ded1;
-  --color-danger: #b3372a;
-  --color-danger-soft: #fbe9e5;
-  --color-warn: #8a5a00;
-  --color-warn-soft: #fdf1d3;
+  /* Surfaces: ink is the dark (Tap's background), cream is the paper. */
+  --color-forest: #171713;
+  --color-forest-deep: #0c0c0a;
+  --color-forest-soft: #35352d;
+  --color-cream: #f3eee3;
+  --color-cream-deep: #e7e0d0;
 
-  --shadow-card: 0 1px 2px rgb(21 60 50 / 0.05), 0 6px 20px -8px rgb(21 60 50 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(21 60 50 / 0.06), 0 18px 36px -14px rgb(21 60 50 / 0.24);
+  /* Accents. */
+  --color-lime: #e9ff70;
+  --color-lime-soft: #f1ffc9;
+  --color-flame: #f45b35;
+  --color-flame-deep: #d9431d;
+  --color-mint: #a7f3bd;
+  --color-mint-deep: #175c29;
+
+  /* Text and lines. */
+  --color-ink: #171713;
+  --color-muted: #6f6d61;
+  --color-line: #ded7c8;
+  --color-white: #fffdf8;
+
+  /* Status. */
+  --color-danger: #a5340f;
+  --color-danger-soft: #fbe3d8;
+  --color-warn: #855400;
+  --color-warn-soft: #fbeecf;
+
+  --shadow-card: 0 1px 2px rgb(23 23 19 / 0.05), 0 8px 22px -14px rgb(23 23 19 / 0.35);
+  --shadow-lift: 0 2px 4px rgb(23 23 19 / 0.06), 0 22px 40px -18px rgb(23 23 19 / 0.4);
+  /* Tap's signature: a solid offset block behind the card. */
+  --shadow-hard: 5px 5px 0 var(--color-forest);
+  --shadow-hard-lime: 5px 5px 0 var(--color-lime);
 
   --animate-pop: pop 160ms ease-out;
   --animate-fade: fade 160ms ease-out;
   --animate-slide-in: slide-in 200ms ease-out;
+  --animate-reveal: reveal 640ms cubic-bezier(0.16, 0.84, 0.44, 1) both;
+  --animate-marquee: marquee var(--marquee-duration, 30s) linear infinite;
   @keyframes pop { from { opacity: 0; scale: 0.97; } }
   @keyframes fade { from { opacity: 0; } }
   @keyframes slide-in { from { translate: -100% 0; } }
+  @keyframes reveal { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 }
 
 @layer base {
@@ -38,9 +65,26 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3 { letter-spacing: -0.02em; text-wrap: balance; }
+  /* Tap's display voice: a serif for headings, tight and balanced. */
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-variation-settings: "SOFT" 0, "WONK" 1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
   button:not(:disabled), [role="button"] { cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--color-forest-soft); outline-offset: 2px; }
+  select option { background: #f3eee3; color: #171713; }
+  :focus-visible { outline: 2px solid var(--color-flame); outline-offset: 2px; }
+}
+
+/* Tap label: condensed-feeling uppercase, generous tracking. */
+@utility label {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.7rem;
+  line-height: 1.2;
 }
 
 /* Shelf-edge price tag: the brand's recurring shape. */
@@ -54,10 +98,52 @@
   &::-webkit-scrollbar { display: none; }
 }
 
+/* --- Marquee band ------------------------------------------------------ */
+/* The track holds the content twice and translates by 50%, so the loop has
+   no visible seam. Hovering pauses it so links and prices stay readable. */
+.marquee { overflow: hidden; }
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: var(--animate-marquee);
+}
+.marquee__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--marquee-gap, 2.5rem);
+  padding-right: var(--marquee-gap, 2.5rem);
+}
+.marquee:hover .marquee__track,
+.marquee:focus-within .marquee__track { animation-play-state: paused; }
+.marquee--slow { --marquee-duration: 52s; }
+.marquee--fast { --marquee-duration: 18s; }
+
+/* --- Scroll reveal ----------------------------------------------------- */
+/* Content opts in with `data-reveal`; an observer adds `.in-view`.
+   Reduced motion and the <noscript> fallback in the root layout keep it
+   visible for anyone who never gets the animation. */
+[data-reveal] { opacity: 0; }
+[data-reveal="left"] { transform: translateX(-32px); }
+[data-reveal="pop"] { transform: scale(0.96); }
+[data-reveal].in-view { animation: var(--animate-reveal); transform: none; }
+[data-reveal="left"].in-view { animation-name: reveal-left; }
+[data-reveal="pop"].in-view { animation-name: reveal-pop; }
+@keyframes reveal-left {
+  from { opacity: 0; transform: translateX(-32px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-pop {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  [data-reveal] { opacity: 1; transform: none; }
 }

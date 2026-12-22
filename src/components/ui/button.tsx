@@ -5,18 +5,18 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-xl font-semibold whitespace-nowrap transition-[background-color,color,box-shadow,translate] active:translate-y-px disabled:pointer-events-none disabled:opacity-55 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-sans font-bold whitespace-nowrap transition-[background-color,color,border-color,box-shadow,translate] active:translate-y-px disabled:pointer-events-none disabled:opacity-55 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        primary: "bg-forest text-white hover:bg-forest-soft",
-        accent: "bg-lime text-forest-deep hover:bg-[#b7dc58]",
-        outline: "border border-line bg-white text-ink hover:border-forest/40 hover:bg-cream",
-        ghost: "text-ink hover:bg-forest/8",
-        danger: "bg-danger text-white hover:bg-[#962c21]",
+        primary: "bg-forest text-cream hover:bg-forest-soft",
+        accent: "bg-lime text-ink hover:bg-[#dcf55f]",
+        outline: "border-2 border-forest bg-transparent text-forest hover:bg-forest hover:text-cream",
+        ghost: "text-forest hover:bg-cream-deep",
+        danger: "bg-danger text-cream hover:bg-[#8b2b0c]",
         dangerGhost: "text-danger hover:bg-danger-soft",
       },
-      size: { sm: "h-9 px-3 text-sm", md: "h-11 px-4.5 text-sm", lg: "h-13 px-6 text-base", icon: "size-10" },
+      size: { sm: "h-9 px-4 text-sm", md: "h-11 px-5 text-sm", lg: "h-13 px-7 text-base", icon: "size-10" },
     },
     defaultVariants: { variant: "primary", size: "md" },
   },
