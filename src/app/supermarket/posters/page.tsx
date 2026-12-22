@@ -38,7 +38,7 @@ export default async function PostersPage({ searchParams }: PageProps<"/supermar
       {posters.length === 0 ? (
         <Card><EmptyState icon={ImageIcon} title="No posters yet" action={active && <Button asChild><Link href="/supermarket/posters/create">Create your first poster</Link></Button>}>Pick your offers, choose a design and download it in seconds.</EmptyState></Card>
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {posters.map((p) => {
             const count = p.poster_offers[0]?.count ?? 0;
             return (

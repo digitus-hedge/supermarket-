@@ -57,7 +57,7 @@ export function AreaManager({ tree, storeCounts }: { tree: StateNode[]; storeCou
             {s.districts.map((d) => (
               <section key={d.id} className="border-t border-line pt-4">
                 <div className="flex flex-wrap items-center gap-2"><h3 className="mr-auto font-bold">{d.name} <span className="font-normal text-muted">district</span></h3>{add("regions", d)}{actions("districts", d)}</div>
-                <div className="mt-3 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
                   {d.regions.map((r) => (
                     <div key={r.id} className="rounded-xl bg-cream p-4">
                       <div className="flex items-center gap-1"><h4 className="mr-auto text-sm font-bold">{r.name}</h4>{actions("regions", r)}</div>

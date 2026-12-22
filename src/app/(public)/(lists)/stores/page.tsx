@@ -23,7 +23,7 @@ export default async function StoresPage({ searchParams }: PageProps<"/stores">)
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-10">
       <h1 className="text-3xl font-extrabold sm:text-4xl">Stores{scope.level !== "all" && <span className="text-muted"> in {scope.name}</span>}</h1>
-      <FilterForm label="Filter stores" className="my-6 grid gap-3 sm:grid-cols-[1fr_220px]">
+      <FilterForm label="Filter stores" className="my-6 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_220px]">
         {area && <input type="hidden" name="area" value={area} />}
         <span className="relative"><Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted" aria-hidden /><Input type="search" name="q" defaultValue={q} placeholder="Search by store name" aria-label="Search by store name" className="pl-10" /></span>
         <Select name="type" defaultValue={type ?? ""} aria-label="Store type"><option value="">All store types</option>{STORE_TYPES.map((t) => <option key={t} value={t}>{STORE_TYPE_LABEL[t]}</option>)}</Select>

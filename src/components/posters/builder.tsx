@@ -2,7 +2,7 @@
 import { Check, Download, ImageOff, Loader2, Tag } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { toast } from "sonner";
 import { getPosterOffers } from "@/actions/tenant";
 import { ProductImage } from "@/components/shared/images";
@@ -37,6 +37,8 @@ function Step({ number, title, note, children }: { number: number; title: string
   );
 }
 
+const subscribeNever = () => () => {};
+
 const choice = "rounded-xl border-2 bg-white text-left transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-forest-soft";
 
 export function PosterBuilder({ store, offers }: { store: StoreInfo; offers: BuilderOffer[] }) {
@@ -57,6 +59,9 @@ export function PosterBuilder({ store, offers }: { store: StoreInfo; offers: Bui
   const [format, setFormat] = useState<PosterFormat>("png");
   const [stage, setStage] = useState<string | null>(null);
   const poster = useRef<HTMLDivElement>(null);
+  // False in the server's HTML. The controls stay disabled until React has taken
+  // over, because an earlier click would be silently undone.
+  const ready = useSyncExternalStore(subscribeNever, () => true, () => false);
 
   const max = TEMPLATES[template].max;
   const available = offers.filter((o) => o.offer_type === type);
@@ -128,7 +133,8 @@ export function PosterBuilder({ store, offers }: { store: StoreInfo; offers: Bui
   }
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[1fr_minmax(0,440px)]">
+    <fieldset disabled={!ready} className="contents">
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_minmax(0,440px)]">
       <div className="grid min-w-0 gap-5">
         <Step number={1} title="Offer type">
           <div role="radiogroup" aria-label="Offer type" className="grid grid-cols-3 gap-2.5">
@@ -146,7 +152,7 @@ export function PosterBuilder({ store, offers }: { store: StoreInfo; offers: Bui
 
         <Step number={2} title="Products" note={`${chosen.length} of ${max} chosen`}>
           {available.length ? (
-            <ul className="grid max-h-96 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
+            <ul className="grid grid-cols-1 max-h-96 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
               {available.map((o) => {
                 const on = selected.includes(o.id);
                 return (
@@ -167,7 +173,7 @@ export function PosterBuilder({ store, offers }: { store: StoreInfo; offers: Bui
         </Step>
 
         <Step number={3} title="Design">
-          <div role="radiogroup" aria-label="Design" className="grid gap-2.5 sm:grid-cols-3">
+          <div role="radiogroup" aria-label="Design" className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
             {TEMPLATE_KEYS.map((key) => {
               const t = TEMPLATES[key];
               return (
@@ -214,6 +220,7 @@ export function PosterBuilder({ store, offers }: { store: StoreInfo; offers: Bui
         </Card>
       </div>
     </div>
+    </fieldset>
   );
 }
 

@@ -40,7 +40,7 @@ export function OfferForm({ store, defaults, offerId }: {
   });
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[1fr_290px]">
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_290px]">
       <Card className="p-5 sm:p-7">
         <form onSubmit={submit} noValidate>
           <fieldset disabled={store.suspended} className="grid gap-5">
@@ -49,7 +49,7 @@ export function OfferForm({ store, defaults, offerId }: {
               onChange={(path) => setValue("image_path", path, { shouldDirty: true })} onBusyChange={setUploading} />
             <Field label="Product name" hint="Include the pack size, like Matta Rice, 5 kg" error={errors.product_name?.message}><Input {...register("product_name")} /></Field>
             <Field label="Description" optional error={errors.description?.message}><Textarea {...register("description")} /></Field>
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <Field label="Offer type" error={errors.offer_type?.message}><Select {...register("offer_type")}><option value="" disabled>Choose a type</option>{OFFER_TYPES.map((t) => <option key={t} value={t}>{OFFER_TYPE_LABEL[t]}</option>)}</Select></Field>
               <Field label="Product category" error={errors.product_category?.message}><Select {...register("product_category")}><option value="" disabled>Choose a category</option>{PRODUCT_CATEGORIES.map((c) => <option key={c} value={c}>{PRODUCT_CATEGORY_LABEL[c]}</option>)}</Select></Field>
               <Field label="Original price (₹)" error={errors.original_price?.message}><Input inputMode="decimal" autoComplete="off" {...register("original_price")} /></Field>
@@ -59,7 +59,7 @@ export function OfferForm({ store, defaults, offerId }: {
               <Info className="size-4 shrink-0" aria-hidden />
               {discount > 0 ? `Shoppers save ${formatPrice(Math.round((original - offer) * 100) / 100)}, which is ${discount}% off.` : "The discount is worked out from the two prices."}
             </p>
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <Field label="First day" hint="Starts at midnight" error={errors.starts_on?.message}><Input type="date" {...register("starts_on")} /></Field>
               <Field label="Last day" hint="Runs until the end of this day" error={errors.expires_on?.message}><Input type="date" {...register("expires_on")} /></Field>
               <Field label="Badge" optional hint="A short label, like Fresh today" error={errors.badge?.message}><Input maxLength={40} {...register("badge")} /></Field>

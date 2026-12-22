@@ -7,16 +7,23 @@ import { WidenButton } from "@/components/public/location-picker";
 import { FilterForm } from "@/components/shared/filter-form";
 import { Pagination } from "@/components/shared/pagination";
 import { Button } from "@/components/ui/button";
-import { Field, Input, Select } from "@/components/ui/form";
+import { Input, Label, Select } from "@/components/ui/form";
 import { EmptyState } from "@/components/ui/misc";
 import { OFFER_TYPES, PRODUCT_CATEGORIES, PRODUCT_CATEGORY_LABEL } from "@/lib/constants";
 import { formatDate, startOfDay, today } from "@/lib/format";
 import { widen } from "@/lib/location";
 import { getOffers, getScope, getStores } from "@/lib/queries/public";
+import { cn } from "@/lib/utils";
 import { one, oneOf, pageOf, uuidOf } from "@/lib/search-params";
 
 export const metadata: Metadata = { title: "Offers", description: "Live supermarket offers near you, filtered by store, category and day." };
 const PAGE_SIZE = 24;
+
+// Not the shared Field: it clones its child, and a child sent from a server
+// component can still be loading at that point.
+function FilterField({ id, label, className, children }: { id: string; label: string; className?: string; children: React.ReactNode }) {
+  return <div className={cn("grid min-w-0 grid-cols-1 content-start gap-1.5", className)}><Label htmlFor={id}>{label}</Label>{children}</div>;
+}
 
 export default async function OffersPage({ searchParams }: PageProps<"/offers">) {
   const params = await searchParams;
@@ -41,12 +48,12 @@ export default async function OffersPage({ searchParams }: PageProps<"/offers">)
       <h1 className="text-3xl font-extrabold sm:text-4xl">{type ? TYPE_TITLE[type] : category ? PRODUCT_CATEGORY_LABEL[category] : "Offers"}{scope.level !== "all" && <span className="text-muted"> in {scope.name}</span>}</h1>
       <FilterForm label="Filter offers" className="mt-6 grid grid-cols-2 gap-3 rounded-2xl border border-line bg-white p-4 shadow-card md:grid-cols-3 lg:grid-cols-6">
         {area && <input type="hidden" name="area" value={area} />}
-        <Field label="Product" className="col-span-2 md:col-span-1"><SearchInput defaultValue={q} /></Field>
-        <Field label="Offer type"><Select name="type" defaultValue={type ?? ""}><option value="">All types</option>{OFFER_TYPES.map((t) => <option key={t} value={t}>{TYPE_TITLE[t]}</option>)}</Select></Field>
-        <Field label="Category"><Select name="category" defaultValue={category ?? ""}><option value="">All categories</option>{PRODUCT_CATEGORIES.map((c) => <option key={c} value={c}>{PRODUCT_CATEGORY_LABEL[c]}</option>)}</Select></Field>
-        <Field label="Store"><Select name="store" defaultValue={store ?? ""}><option value="">All stores</option>{stores.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</Select></Field>
-        <Field label="Still on offer on"><Input type="date" name="date" min={min} defaultValue={date} /></Field>
-        <Field label="Sort by" className="col-span-2 md:col-span-1"><Select name="sort" defaultValue={sort ?? ""}><option value="">Biggest discount</option><option value="price">Lowest price</option><option value="ending">Ending first</option><option value="newest">Newest</option></Select></Field>
+        <FilterField id="filter-q" label="Product" className="col-span-2 md:col-span-1"><SearchInput id="filter-q" defaultValue={q} /></FilterField>
+        <FilterField id="filter-type" label="Offer type"><Select id="filter-type" name="type" defaultValue={type ?? ""}><option value="">All types</option>{OFFER_TYPES.map((t) => <option key={t} value={t}>{TYPE_TITLE[t]}</option>)}</Select></FilterField>
+        <FilterField id="filter-category" label="Category"><Select id="filter-category" name="category" defaultValue={category ?? ""}><option value="">All categories</option>{PRODUCT_CATEGORIES.map((c) => <option key={c} value={c}>{PRODUCT_CATEGORY_LABEL[c]}</option>)}</Select></FilterField>
+        <FilterField id="filter-store" label="Store"><Select id="filter-store" name="store" defaultValue={store ?? ""}><option value="">All stores</option>{stores.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</Select></FilterField>
+        <FilterField id="filter-date" label="Still on offer on"><Input id="filter-date" type="date" name="date" min={min} defaultValue={date} /></FilterField>
+        <FilterField id="filter-sort" label="Sort by" className="col-span-2 md:col-span-1"><Select id="filter-sort" name="sort" defaultValue={sort ?? ""}><option value="">Biggest discount</option><option value="price">Lowest price</option><option value="ending">Ending first</option><option value="newest">Newest</option></Select></FilterField>
       </FilterForm>
       <div className="mt-6 mb-4 flex min-h-9 items-center justify-between gap-4">
         <p aria-live="polite" className="text-muted"><strong className="text-ink">{total}</strong> {total === 1 ? "offer" : "offers"}{date && ` still on offer on ${formatDate(startOfDay(date))}`}</p>

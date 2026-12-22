@@ -15,7 +15,7 @@ export default async function ProfilePage() {
   return (
     <>
       <PageHeader title="Store profile" description="What shoppers see on your store page." />
-      <div className="grid items-start gap-6 lg:grid-cols-[1.5fr_1fr]">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.5fr_1fr]">
         <Card className="p-5 sm:p-7">
           <dl className="mb-6 grid grid-cols-2 gap-4 rounded-xl bg-cream p-4 text-sm sm:grid-cols-4">
             <div><dt className="text-muted">Store</dt><dd className="font-semibold">{store.name}</dd></div>

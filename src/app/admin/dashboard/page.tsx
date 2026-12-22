@@ -37,7 +37,7 @@ export default async function AdminDashboard() {
         { label: "Live offers", value: o.active, href: "/offers?area=all", icon: Zap },
         { label: "Ending soon", value: o.expiring, href: "/offers?area=all&sort=ending", icon: Clock, alert: true },
       ]} />
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader title="Newest stores" action={<Button asChild variant="outline" size="sm"><Link href="/admin/stores">All stores</Link></Button>} />
           {recent.data!.length ? (

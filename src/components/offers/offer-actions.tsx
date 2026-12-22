@@ -22,7 +22,7 @@ export function OfferActions({ offer, locked }: { offer: OfferCardData & { descr
       <Dialog>
         <DialogTrigger asChild><Button variant="ghost" size="icon" aria-label={`View ${offer.product_name}`}><Eye /></Button></DialogTrigger>
         <DialogContent title="Offer details" className="max-w-2xl">
-          <div className="grid gap-6 sm:grid-cols-[230px_1fr]">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-[230px_1fr]">
             <OfferCard preview offer={offer} />
             <div>
               <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2.5 text-sm">{details.map(([k, v]) => <div key={k} className="contents"><dt className="text-muted">{k}</dt><dd className="font-semibold">{v}</dd></div>)}</dl>

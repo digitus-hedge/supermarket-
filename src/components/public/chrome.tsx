@@ -31,7 +31,7 @@ export function PublicFooter() {
   const links = "grid gap-2.5 text-sm text-white/75 [&_a]:w-fit [&_a:hover]:text-white [&_a:hover]:underline [&_a]:underline-offset-4";
   return (
     <footer className="mt-20 bg-forest text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-[2fr_1fr_1fr] sm:px-8">
+      <div className="mx-auto grid grid-cols-1 max-w-7xl gap-10 px-4 py-14 sm:grid-cols-[2fr_1fr_1fr] sm:px-8">
         <div><Logo onDark /><p className="mt-4 text-lg font-semibold text-lime">Local deals. Live savings.</p><p className="mt-2 max-w-sm text-sm leading-relaxed text-white/70">Offers are published by the stores themselves and disappear the moment they end. Prices and stock are set by each store.</p></div>
         <nav aria-label="Offers"><h2 className="mb-3 font-bold tracking-normal">Offers</h2><div className={links}>{OFFER_TYPES.map((t) => <Link key={t} href={`/offers?type=${t}`}>{TYPE_TITLE[t]}</Link>)}<Link href="/offers">All offers</Link></div></nav>
         <nav aria-label="Stores"><h2 className="mb-3 font-bold tracking-normal">Stores</h2><div className={links}><Link href="/stores">Find a store</Link><Link href="/login">Store sign in</Link></div></nav>

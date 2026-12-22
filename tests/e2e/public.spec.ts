@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { signIn } from "./helpers";
 
 const card = (page: Page, name: string | RegExp) => page.getByRole("main").getByRole("link", { name });
 
@@ -112,12 +113,24 @@ test("offer and store pages link together", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "GreenMart Supermarket" })).toBeVisible();
 });
 
-test("no page scrolls sideways on a phone", async ({ browser }) => {
-  const context = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true });
-  const page = await context.newPage();
-  for (const path of ["/", "/offers?area=all", "/stores", "/stores/greenmart", "/login"]) {
-    await page.goto(path);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), path).toBeLessThanOrEqual(0);
-  }
-  await context.close();
-});
+const phonePages = {
+  shopper: ["/", "/offers?area=all", "/stores", "/stores/greenmart", "/login"],
+  tenant1: ["dashboard", "offers", "offers/new", "posters", "posters/create", "profile"].map((p) => `/supermarket/${p}`),
+  admin: ["dashboard", "stores", "stores/new", "areas", "settings"].map((p) => `/admin/${p}`),
+};
+for (const [who, paths] of Object.entries(phonePages)) {
+  test(`no ${who} page scrolls sideways on a phone or logs an error`, async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 360, height: 740 } });
+    const page = await context.newPage();
+    const problems: string[] = [];
+    page.on("pageerror", (error) => problems.push(`${page.url()}: ${error.message}`));
+    if (who !== "shopper") await signIn(page, who as "tenant1" | "admin");
+    for (const path of paths) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(360);
+    }
+    expect(problems).toEqual([]);
+    await context.close();
+  });
+}

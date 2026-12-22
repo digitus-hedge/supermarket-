@@ -43,7 +43,7 @@ export default async function HomePage() {
   return (
     <>
       <section className="overflow-hidden bg-forest text-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[1.08fr_1fr] lg:py-16">
+        <div className="mx-auto grid grid-cols-1 max-w-7xl items-center gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[1.08fr_1fr] lg:py-16">
           <div>
             <h1 className="text-[2.6rem] leading-[1.05] font-extrabold tracking-[-0.035em] sm:text-6xl">Today&apos;s best prices, <span className="text-lime">down the road.</span></h1>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/80">See what supermarkets in {scope.level === "all" ? "your area" : scope.name} have on offer right now, before you leave home.</p>

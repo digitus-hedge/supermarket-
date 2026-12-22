@@ -50,7 +50,7 @@ export default async function StorePage({ params }: PageProps<"/admin/stores/[id
         action={<div className="flex gap-2">{!suspended && <Button asChild variant="outline"><Link href={`/stores/${s.slug}`}><ExternalLink />Public page</Link></Button>}<StatusButton id={s.id} name={s.name} status={s.status} /></div>}
       />
       {suspended && <div className="mb-6"><Notice tone="red" icon={PauseCircle} title="This store is suspended">Shoppers can&apos;t see it or its offers, and its team can only view their data.</Notice></div>}
-      <div className="grid items-start gap-6 lg:grid-cols-[1.6fr_1fr]">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.6fr_1fr]">
         <Card className="p-5 sm:p-7">
           <div className="mb-6 flex items-center gap-3"><StoreLogo path={s.logo_path} name={s.name} /><h2 className="text-lg font-bold">Store details</h2></div>
           <StoreForm key={s.updated_at} tree={tree} store={{ id: s.id, logo_path: s.logo_path, values: {

@@ -38,7 +38,7 @@ export default async function OfferPage({ params }: PageProps<"/offers/[id]">) {
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-8">
       <Link href="/offers" className="mb-4 inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-forest hover:underline"><ArrowLeft className="size-4" aria-hidden />All offers</Link>
-      <article className="grid gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+      <article className="grid grid-cols-1 gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
         <div className="relative aspect-square overflow-hidden rounded-3xl bg-cream-deep shadow-card lg:max-h-[620px]"><ProductImage path={o.image_path} category={o.product_category} alt={o.product_name} priority sizes="(min-width: 1024px) 620px, 100vw" /></div>
         <div className="flex flex-col items-start lg:py-4">
           <div className="flex flex-wrap gap-2"><Badge tone="green">{OFFER_TYPE_LABEL[o.offer_type]}</Badge><Badge>{PRODUCT_CATEGORY_LABEL[o.product_category]}</Badge>{o.badge && <Badge tone="amber">{o.badge}</Badge>}</div>

@@ -14,7 +14,7 @@ export default async function SettingsPage() {
   return (
     <>
       <PageHeader title="Settings" />
-      <div className="grid items-start gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
         <Card className="p-5 sm:p-7"><h2 className="mb-5 text-lg font-bold">Platform</h2><SettingsForm tree={tree} settings={settings} /></Card>
         <AccountCard name={admin.name} email={admin.email} />
       </div>

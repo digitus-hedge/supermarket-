@@ -65,6 +65,7 @@ for (const c of cases) {
   test(`exports ${c.template} as ${c.format} from real offers`, async ({ page }) => {
     await signIn(page, "tenant1");
     await page.goto("/supermarket/posters/create");
+    await expect(page.getByRole("radio", { name: c.type })).toBeEnabled();
     await page.getByRole("radio", { name: c.type }).check({ force: true });
     const headline = unique("Deals").slice(0, 40);
     await page.getByLabel("Headline").fill(headline);
@@ -107,11 +108,9 @@ for (const c of cases) {
 test("can't download an empty poster", async ({ page }) => {
   await signIn(page, "tenant1");
   await page.goto("/supermarket/posters/create");
-  // Retried because clicks made before the page is interactive don't stick.
-  await expect(async () => {
-    for (const box of await page.getByRole("checkbox").all()) await box.uncheck({ force: true, timeout: 1000 });
-    await expect(page.getByText("Choose a product")).toBeVisible({ timeout: 500 });
-  }).toPass();
+  await expect(page.getByRole("checkbox").first()).toBeEnabled();
+  for (const box of await page.getByRole("checkbox").all()) await box.uncheck({ force: true });
+  await expect(page.getByText("Choose a product")).toBeVisible();
   await expect(page.getByRole("button", { name: /^Download/ })).toBeDisabled();
 });
 

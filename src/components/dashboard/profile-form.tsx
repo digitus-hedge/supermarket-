@@ -29,7 +29,7 @@ export function ProfileForm({ store }: { store: { id: string; status: string; lo
         <legend className="sr-only">Store details</legend>
         <ImageUpload bucket="store-logos" storeId={store.id} value={logo} onChange={setLogo} onBusyChange={setUploading} label="Logo" disabled={locked} />
         <Field label="Description" optional error={errors.description?.message}><Textarea {...register("description")} /></Field>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <Field label="Contact email" optional error={errors.contact_email?.message}><Input type="email" {...register("contact_email")} /></Field>
           <Field label="Contact phone" optional error={errors.contact_phone?.message}><Input type="tel" {...register("contact_phone")} /></Field>
         </div>

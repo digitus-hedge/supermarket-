@@ -24,7 +24,7 @@ export function Label({ className, ...props }: React.ComponentProps<"label">) {
   return <label className={cn("text-sm font-semibold text-ink", className)} {...props} />;
 }
 
-/** Label, control, hint and error, wired together for assistive technology. */
+/** Label, control, hint and error, wired together for assistive technology. For client components only. */
 export function Field({ label, error, hint, optional, className, children }: {
   label: string; error?: string; hint?: React.ReactNode; optional?: boolean; className?: string;
   children: React.ReactElement<{ id?: string; "aria-invalid"?: boolean; "aria-describedby"?: string }>;

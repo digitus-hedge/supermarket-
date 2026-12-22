@@ -90,7 +90,7 @@ function ScopeForm({ tree, scope, onPick }: { tree: StateNode[]; scope: Scope; o
     <div className="grid gap-4">
       <Button variant="outline" onClick={detect} loading={detecting}>{!detecting && <LocateFixed />}Use my current location</Button>
       <div className="flex items-center gap-3 text-xs text-muted before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">or choose</div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="State"><Select value={ids.state} onChange={(e) => setIds({ state: e.target.value, district: "", region: "", area: "" })}><option value="">All states</option>{options(tree)}</Select></Field>
         <Field label="District"><Select value={ids.district} disabled={!ids.state} onChange={(e) => setIds({ ...ids, district: e.target.value, region: "", area: "" })}><option value="">All districts</option>{options(districts)}</Select></Field>
         <Field label="Region"><Select value={ids.region} disabled={!ids.district} onChange={(e) => setIds({ ...ids, region: e.target.value, area: "" })}><option value="">All regions</option>{options(regions)}</Select></Field>

@@ -22,7 +22,7 @@ export default async function StorePage({ params }: PageProps<"/stores/[slug]">)
   return (
     <>
       <section className="bg-forest text-white">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-8 sm:py-14 md:grid-cols-[1fr_auto] md:items-end">
+        <div className="mx-auto grid grid-cols-1 max-w-7xl gap-8 px-4 py-10 sm:px-8 sm:py-14 md:grid-cols-[1fr_auto] md:items-end">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
             <StoreLogo path={store.logo_path} name={store.name} className="size-24 rounded-3xl bg-white text-3xl text-forest ring-2 ring-white/15" />
             <div><p className="font-semibold text-lime">{STORE_TYPE_LABEL[store.store_type]} in {store.area}</p><h1 className="mt-1 text-3xl font-extrabold sm:text-5xl">{store.name}</h1>{store.description && <p className="mt-3 max-w-xl leading-relaxed text-white/80">{store.description}</p>}</div>

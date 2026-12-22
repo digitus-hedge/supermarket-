@@ -36,7 +36,7 @@ export default async function TenantDashboard() {
         { label: "Ending soon", value: s.expiring, href: "/supermarket/offers?state=live&sort=ending", icon: Clock, alert: true },
         { label: "Expired", value: s.expired, href: "/supermarket/offers?state=expired", icon: History },
       ]} />
-      <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1.7fr_1fr]">
+      <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.7fr_1fr]">
         <Card>
           <CardHeader title="Recently added offers" action={<Button asChild variant="outline" size="sm"><Link href="/supermarket/offers">All offers</Link></Button>} />
           {recent.data!.length ? (

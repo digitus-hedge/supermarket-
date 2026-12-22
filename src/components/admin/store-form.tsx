@@ -41,7 +41,7 @@ export function StoreForm({ tree, store }: { tree: StateNode[]; store?: { id: st
   return (
     <form onSubmit={submit} noValidate className="grid gap-5">
       {store && <ImageUpload bucket="store-logos" storeId={store.id} value={logo} onChange={setLogo} onBusyChange={setUploading} label="Store logo" />}
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <Field label="Store name" error={errors.name?.message}>
           <Input {...register("name", {
             // Suggest an address until someone edits it by hand. Never change a live one.
@@ -54,7 +54,7 @@ export function StoreForm({ tree, store }: { tree: StateNode[]; store?: { id: st
       </div>
       <Controller control={control} name="area_id" render={({ field }) => <AreaSelect tree={tree} value={field.value} onChange={field.onChange} error={errors.area_id?.message} />} />
       <Field label="Address" optional error={errors.address?.message}><Input autoComplete="off" {...register("address")} /></Field>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <Field label="Contact email" optional error={errors.contact_email?.message}><Input type="email" autoComplete="off" {...register("contact_email")} /></Field>
         <Field label="Contact phone" optional error={errors.contact_phone?.message}><Input type="tel" autoComplete="off" {...register("contact_phone")} /></Field>
       </div>

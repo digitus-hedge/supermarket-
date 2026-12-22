@@ -18,7 +18,7 @@ export function OfferGridSkeleton({ count = 8 }: { count?: number }) {
 
 export function StoreGrid({ stores }: { stores: PublicStore[] }) {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {stores.map((s) => (
         <li key={s.id} className="grid">
           <Link href={`/stores/${s.slug}`} className="flex gap-4 rounded-2xl border border-line bg-white p-4 shadow-card transition-[box-shadow,translate] hover:-translate-y-0.5 hover:shadow-lift sm:p-5">
