@@ -24,7 +24,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         <Link href="/" className="w-fit"><Logo onDark /></Link>
         <div className="relative z-10 max-w-md">
           <p className="price-tag inline-flex h-9 items-center rounded-r-md bg-lime pr-4 text-sm font-bold text-forest-deep">For store teams</p>
-          <p className="mt-6 text-5xl leading-[1.08] font-extrabold">Put today&apos;s prices in front of your neighbourhood.</p>
+          <p className="mt-6 font-display text-5xl leading-[1.0] font-semibold">Put today&apos;s prices in front of your neighbourhood.</p>
           <p className="mt-5 text-lg leading-relaxed text-white/75">Publish an offer once. It goes live for nearby shoppers and is ready to print as a poster.</p>
         </div>
         <svg viewBox="0 0 600 120" className="absolute inset-x-0 bottom-28 w-full text-lime/15" aria-hidden><path d="M0 70h150l34-58 58 100 38-66 22 24h298" fill="none" stroke="currentColor" strokeWidth="10" strokeLinejoin="round" /></svg>
@@ -33,7 +33,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       <section className="flex flex-col justify-center px-5 py-12 sm:px-12">
         <div className="mx-auto w-full max-w-sm">
           <Link href="/" className="mb-10 inline-block lg:hidden"><Logo /></Link>
-          <h1 className="text-3xl font-extrabold">Sign in</h1>
+          <h1 className="font-display text-4xl leading-[0.98] font-semibold">Sign in</h1>
           <p className="mt-2 text-muted">For supermarket managers and Offerly administrators.</p>
           <div className="mt-8 grid gap-5">
             {viewer ? (

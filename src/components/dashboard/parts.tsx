@@ -9,7 +9,7 @@ export function PageHeader({ title, description, action }: { title: React.ReactN
   return (
     <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-2xl font-extrabold sm:text-3xl">{title}</h1>
+        <h1 className="font-display text-3xl leading-[0.98] font-semibold sm:text-4xl">{title}</h1>
         {description && <p className="mt-1 text-muted">{description}</p>}
       </div>
       {action}
@@ -24,7 +24,7 @@ export function Stats({ items }: { items: { label: string; value: number; href: 
       {items.map(({ label, value, href, icon: Icon, alert }) => (
         <Link key={label} href={href} className="group bg-white p-5 transition-colors hover:bg-cream">
           <span className="flex items-center gap-2 text-sm text-muted"><Icon className="size-4 shrink-0" aria-hidden />{label}</span>
-          <span className={cn("mt-2 block text-3xl font-extrabold tabular-nums", alert && value > 0 ? "text-warn" : "text-forest")}>{value.toLocaleString("en-IN")}</span>
+          <span className={cn("mt-2 block font-display text-4xl leading-none font-semibold tabular-nums", alert && value > 0 ? "text-warn" : "text-forest")}>{value.toLocaleString("en-IN")}</span>
         </Link>
       ))}
     </Card>
