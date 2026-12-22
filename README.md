@@ -151,10 +151,14 @@ npx supabase db push
 
 | File | Contents |
 | --- | --- |
-| `20261222000100_schema.sql` | Tables, constraints, indexes |
-| `20261222000200_security.sql` | Access rules, guarded functions |
-| `20261222000300_public_catalogue.sql` | Public views, nearest area |
-| `20261222000400_storage.sql` | Buckets and file policies |
+| `20261222071729_schema.sql` | Tables, constraints, indexes |
+| `20261222071802_security.sql` | Access rules, guarded functions |
+| `20261222071822_public_catalogue.sql` | Public views, nearest area |
+| `20261222071825_storage.sql` | Buckets and file policies |
+
+The hosted `kadapulse` project (Mumbai) already has all four, so `db push` reports nothing to do there until a new migration is added.
+
+Supabase's security advisor reports the two public views and the functions `assign_store_user` and `create_poster`. All four are intentional: section 7 explains why, and each function checks the caller first.
 
 Locally, `npm run db:reset` **erases the local database** and applies them again. After a schema change, run `npm run db:types`.
 
@@ -210,7 +214,7 @@ Choose a Vercel region close to your Supabase region.
 
 ## 16. Known limitations and trade-offs
 
-- **Not verified on hosted services.** Everything was tested against Supabase running locally. The hosted project, Vercel and email delivery still need the check in section 15. The reset link itself is tested; sending it is not.
+- **Not fully verified on hosted services.** The hosted Supabase database was compared with the tested local one and matches. The app itself was only run against local Supabase. Vercel, hosted sign-in and uploads, and email delivery still need the check in section 15. The reset link itself is tested; sending it is not.
 - **Demo product images are 3D illustrations**, not photos. Replace them through the app or in `supabase/seed-assets`. They come from Microsoft Fluent Emoji (MIT licence).
 - **Location picks the nearest area by its centre point.** It doesn't use a map service or exact boundaries.
 - **Subscription status is a label for admins.** It doesn't take payments or restrict anything. Suspension does.
