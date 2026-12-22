@@ -32,6 +32,14 @@ describe("admin store management", () => {
     expect(must(await w.admin.client.from("offers").update({ offer_price: 1 }).eq("id", w.offerA.id).select())).toHaveLength(0);
   });
 
+  it("uploads and removes a logo for an existing store only", async () => {
+    const logos = w.admin.client.storage.from("store-logos");
+    const file = `${w.storeA.id}/logo.png`;
+    must(await logos.upload(file, PNG, { contentType: "image/png" }));
+    expect((await logos.upload("00000000-0000-4000-8000-000000000000/logo.png", PNG, { contentType: "image/png" })).error).not.toBeNull();
+    expect(must(await logos.remove([file]))).toHaveLength(1);
+  });
+
   it("links a login to a store", async () => {
     const user = must(await w.db.auth.admin.createUser({ email: `new-${w.run}@test.example`, password: "long-enough-1", email_confirm: true })).user!;
     w.trackUser(user.id);

@@ -31,13 +31,14 @@ create policy "kp active owner deletes" on storage.objects for delete to authent
   bucket_id in ('store-logos', 'product-images', 'generated-posters')
   and (storage.foldername(name))[1] = (select private.my_active_store_id())::text);
 
--- Admins manage logos for any store that exists.
+-- Admins manage logos for any store that exists. objects.name is spelled out
+-- because a bare name inside the subquery would mean stores.name.
 create policy "kp admin uploads logos" on storage.objects for insert to authenticated with check (
   bucket_id = 'store-logos' and (select private.is_admin())
-  and exists (select 1 from public.stores s where s.id::text = (storage.foldername(name))[1]));
+  and exists (select 1 from public.stores s where s.id::text = (storage.foldername(objects.name))[1]));
 create policy "kp admin updates logos" on storage.objects for update to authenticated
   using (bucket_id = 'store-logos' and (select private.is_admin()))
   with check (bucket_id = 'store-logos' and (select private.is_admin())
-    and exists (select 1 from public.stores s where s.id::text = (storage.foldername(name))[1]));
+    and exists (select 1 from public.stores s where s.id::text = (storage.foldername(objects.name))[1]));
 create policy "kp admin deletes logos" on storage.objects for delete to authenticated using (
   bucket_id = 'store-logos' and (select private.is_admin()));
